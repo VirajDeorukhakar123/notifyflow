@@ -1,0 +1,17 @@
+{
+  "name": "notifyflow",
+  "version": "1.0.0",
+  "description": "A reliable notification delivery service",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@notifyflow/api",
+    "start": "npm run start --workspace=@notifyflow/api",
+    "test": "npm run test --workspace=@notifyflow/core",
+    "migrate": "node infra/migrate.js"
+  }
+}

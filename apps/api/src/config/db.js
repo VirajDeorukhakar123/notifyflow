@@ -1,0 +1,16 @@
+import pg from "pg";
+import { env } from "./env.js";
+
+const { Pool } = pg;
+
+export const pool = new Pool({
+  connectionString: env.databaseUrl,
+  max: 10,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 2000,
+  query_timeout: 2000
+});
+
+pool.on("error", (error) => {
+  console.error("PostgreSQL pool error:", error.message);
+});
